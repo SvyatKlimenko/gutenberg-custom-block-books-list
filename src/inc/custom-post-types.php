@@ -28,7 +28,7 @@ add_action(
 				),
 				'public'       => true,
 				'show_in_rest' => true,
-				'supports'     => array( 'title', 'custom-fields' ),
+				'supports'     => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
 				'menu_icon'    => 'dashicons-book',
 			)
 		);

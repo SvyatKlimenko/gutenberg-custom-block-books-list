@@ -54,6 +54,14 @@ build/                          compiled block
 docker-compose.yml, scripts/    local demo
 ```
 
+## Redesign (December 2026)
+
+- A literary look: serif titles, numbered rows, a deep green accent and a warm paper background.
+- Book covers: the `books` post type now supports featured images. Books without one get a colored placeholder spine with the first letter of the title.
+- New "Show covers" toggle next to "Number of books" and "Show date". The editor preview matches the front end.
+- Rows read "by Author" and "Added <date>" (the date the book was published on the site).
+- `scripts/setup.sh` adds six public-domain classics when the site has no books, so a fresh demo is not empty.
+
 ## What was improved (December 2026)
 
 - **Security:** the block output is escaped (`esc_html`, `esc_url`); the front end no longer builds HTML with `innerHTML` from API data; the author field is saved only with a valid nonce and the `edit_post` capability, and is sanitized; the REST endpoint validates `per_page`.

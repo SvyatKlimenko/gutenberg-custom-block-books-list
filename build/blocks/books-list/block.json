@@ -6,7 +6,7 @@
   "title": "Books List",
   "category": "widgets",
   "icon": "book",
-  "description": "Shows the latest books with their authors. Rendered on the server, so the list is always current.",
+  "description": "Shows the latest books with their covers and authors. Rendered on the server, so the list is always current.",
   "keywords": [
     "books",
     "list",
@@ -38,6 +38,10 @@
       "default": 5
     },
     "showDate": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCover": {
       "type": "boolean",
       "default": true
     }

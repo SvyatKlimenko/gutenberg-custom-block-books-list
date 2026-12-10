@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 import { useEffect, useState } from '@wordpress/element';
@@ -17,6 +17,35 @@ import {
 import './editor.scss';
 
 /**
+ * Book cover, or a colored placeholder with the first letter of the title.
+ *
+ * @param {Object} props
+ * @param {Object} props.book
+ */
+function Cover( { book } ) {
+	if ( book.cover ) {
+		return (
+			<img
+				className="books-list__cover"
+				src={ book.cover }
+				alt=""
+				width="64"
+				height="96"
+			/>
+		);
+	}
+	return (
+		<span
+			className="books-list__cover books-list__cover--placeholder"
+			style={ { '--book-hue': ( book.id * 47 ) % 360 } }
+			aria-hidden="true"
+		>
+			<span>{ book.title.slice( 0, 1 ) }</span>
+		</span>
+	);
+}
+
+/**
  * Editor view: the heading is edited inline, the list is a live preview
  * loaded from the plugin's REST endpoint (apiFetch adds the REST root and nonce).
  *
@@ -25,7 +54,7 @@ import './editor.scss';
  * @param {Function} props.setAttributes
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { heading, count, showDate } = attributes;
+	const { heading, count, showDate, showCover } = attributes;
 	const [ books, setBooks ] = useState( [] );
 	const [ status, setStatus ] = useState( 'loading' );
 
@@ -68,6 +97,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
+						label={ __( 'Show covers', 'books-list-block' ) }
+						checked={ showCover }
+						onChange={ ( value ) =>
+							setAttributes( { showCover: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
 						label={ __( 'Show date', 'books-list-block' ) }
 						checked={ showDate }
 						onChange={ ( value ) =>
@@ -77,7 +114,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'books-list' } ) }>
+			<section
+				{ ...useBlockProps( {
+					className: showCover
+						? 'books-list has-covers'
+						: 'books-list',
+				} ) }
+			>
 				<RichText
 					tagName="h2"
 					className="books-list__title"
@@ -100,25 +143,39 @@ export default function Edit( { attributes, setAttributes } ) {
 					</p>
 				) }
 				{ status === 'ready' && books.length > 0 && (
-					<ul className="books-list__items">
+					<ol className="books-list__items">
 						{ books.map( ( book ) => (
 							<li key={ book.id } className="books-list__item">
-								<span className="books-list__book">
-									{ book.title }
-								</span>
-								<span className="books-list__author">
-									{ book.author }
-								</span>
-								{ showDate && (
-									<time className="books-list__date">
-										{ book.date }
-									</time>
-								) }
+								{ showCover && <Cover book={ book } /> }
+								<div className="books-list__body">
+									<span className="books-list__book">
+										{ book.title }
+									</span>
+									<span className="books-list__author">
+										{ sprintf(
+											/* translators: %s: book author */
+											__( 'by %s', 'books-list-block' ),
+											book.author
+										) }
+									</span>
+									{ showDate && (
+										<span className="books-list__date">
+											{ sprintf(
+												/* translators: %s: date the book was added */
+												__(
+													'Added %s',
+													'books-list-block'
+												),
+												book.date
+											) }
+										</span>
+									) }
+								</div>
 							</li>
 						) ) }
-					</ul>
+					</ol>
 				) }
-			</div>
+			</section>
 		</>
 	);
 }

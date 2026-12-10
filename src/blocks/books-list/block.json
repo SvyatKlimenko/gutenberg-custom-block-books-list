@@ -6,8 +6,12 @@
 	"title": "Books List",
 	"category": "widgets",
 	"icon": "book",
-	"description": "Shows the latest books with their authors. Rendered on the server, so the list is always current.",
-	"keywords": [ "books", "list", "library" ],
+	"description": "Shows the latest books with their covers and authors. Rendered on the server, so the list is always current.",
+	"keywords": [
+		"books",
+		"list",
+		"library"
+	],
 	"example": {
 		"attributes": {
 			"heading": "Latest books",
@@ -16,7 +20,9 @@
 	},
 	"supports": {
 		"html": false,
-		"align": [ "wide" ],
+		"align": [
+			"wide"
+		],
 		"spacing": {
 			"margin": true,
 			"padding": true
@@ -32,6 +38,10 @@
 			"default": 5
 		},
 		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCover": {
 			"type": "boolean",
 			"default": true
 		}

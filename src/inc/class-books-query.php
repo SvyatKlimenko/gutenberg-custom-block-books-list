@@ -20,7 +20,7 @@ class Books_Query {
 	 * Latest books as plain arrays.
 	 *
 	 * @param int $count Number of books, 1 to MAX_ITEMS.
-	 * @return array<int, array{id:int, title:string, author:string, date:string, link:string}>
+	 * @return array<int, array{id:int, title:string, author:string, date:string, link:string, cover:string}>
 	 */
 	public static function latest( $count = 5 ) {
 		$count = max( 1, min( self::MAX_ITEMS, (int) $count ) );
@@ -46,6 +46,7 @@ class Books_Query {
 					'author' => $author ? $author : __( 'Unknown author', 'books-list-block' ),
 					'date'   => get_the_date( '', $post ),
 					'link'   => get_permalink( $post ),
+					'cover'  => (string) get_the_post_thumbnail_url( $post, 'medium' ),
 				);
 			},
 			$posts

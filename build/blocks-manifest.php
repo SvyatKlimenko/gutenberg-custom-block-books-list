@@ -9,7 +9,7 @@ return array(
 		'title' => 'Books List',
 		'category' => 'widgets',
 		'icon' => 'book',
-		'description' => 'Shows the latest books with their authors. Rendered on the server, so the list is always current.',
+		'description' => 'Shows the latest books with their covers and authors. Rendered on the server, so the list is always current.',
 		'keywords' => array(
 			'books',
 			'list',
@@ -41,6 +41,10 @@ return array(
 				'default' => 5
 			),
 			'showDate' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showCover' => array(
 				'type' => 'boolean',
 				'default' => true
 			)

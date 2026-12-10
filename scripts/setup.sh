@@ -32,4 +32,19 @@ if [ -z "$(wp post list --post_type=page --name=books --field=ID)" ]; then
   wp option update page_on_front "$(wp post list --post_type=page --name=books --field=ID)" >/dev/null
 fi
 
+# Demo books (public-domain classics), only when there are none yet.
+if [ -z "$(wp post list --post_type=books --field=ID)" ]; then
+  while IFS='|' read -r title author; do
+    id=$(wp post create --post_type=books --post_status=publish --post_title="$title" --porcelain)
+    wp post meta update "$id" book_author "$author" >/dev/null
+  done <<'BOOKS'
+Moby-Dick|Herman Melville
+The Picture of Dorian Gray|Oscar Wilde
+Middlemarch|George Eliot
+The Brothers Karamazov|Fyodor Dostoevsky
+Pride and Prejudice|Jane Austen
+Frankenstein|Mary Shelley
+BOOKS
+fi
+
 echo "Done: $WP_URL  (admin: $WP_URL/wp-admin, user $WP_ADMIN_USER)"
