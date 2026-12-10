@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: npm ci
+      - name: JavaScript and style lint
+        run: |
+          npx wp-scripts lint-js src
+          npx wp-scripts lint-style 'src/**/*.scss'
+      - name: PHP coding standards (WPCS)
+        run: |
+          composer install --no-progress
+          composer lint
+      - name: Build is up to date
+        run: |
+          npm run build
+          git diff --exit-code -- build

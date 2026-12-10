@@ -1,0 +1,61 @@
+# Books List Block
+
+A WordPress plugin with a dynamic Gutenberg block that lists the latest books and their authors. It adds a "Books" post type, an author field, a public REST endpoint and a block with a live editor preview.
+
+## Features
+
+- **Books post type** with an "Author" field (meta box in the classic screen, registered meta for the REST API)
+- **Books List block**, rendered on the server, so the list is always current and readable without JavaScript
+- **Editor preview** loaded through `apiFetch` from the plugin's endpoint; sidebar settings for the number of books (1–20) and the date
+- **REST endpoint** `GET /wp-json/books-list-block/v1/books?per_page=5` with argument validation
+- Three sample books added on first activation
+
+## Tech stack
+
+WordPress 6.7+ · PHP 7.4+ · Block API v3 (`block.json`, `render.php`) · React with `@wordpress/*` packages · `@wordpress/scripts` (webpack, ESLint, Stylelint) · WordPress Coding Standards (PHPCS) · Docker Compose
+
+## What I built
+
+The whole plugin: post type, meta field, REST controller, the block (editor component, server render, styles) and the Docker demo. The block was scaffolded with `@wordpress/create-block` and then rewritten.
+
+## Run locally
+
+Requirements: Docker with Compose.
+
+```bash
+cp .env.example .env      # set passwords and the admin login
+./scripts/setup.sh        # starts WordPress, activates the plugin, creates a demo page with the block
+```
+
+Open http://localhost:8080 (the home page shows the block). Admin: http://localhost:8080/wp-admin with `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD` from `.env`. The plugin folder is mounted into the container, so changes in `build/` show up after a reload. Start over with `docker compose down -v`.
+
+To use it in another site, copy the folder to `wp-content/plugins/` or build a zip with `npm run plugin-zip`.
+
+## Development
+
+```bash
+npm install
+npm run start        # watch and rebuild build/
+npm run build        # production build (build/ is committed so the plugin works without Node)
+npm run lint:js
+composer install && composer lint   # PHPCS with WordPress Coding Standards
+```
+
+## Project structure
+
+```
+books-list-block.php            plugin bootstrap, activation seed
+src/inc/custom-post-types.php   "books" post type
+src/inc/custom-fields.php       author meta: registration, meta box, nonce-checked save
+src/inc/class-books-query.php   shared query used by the block and the endpoint
+src/inc/class-api.php           REST route books-list-block/v1/books
+src/blocks/books-list/          block.json, edit.js, render.php, styles
+build/                          compiled block
+docker-compose.yml, scripts/    local demo
+```
+
+## What was improved (December 2026)
+
+- **Security:** the block output is escaped (`esc_html`, `esc_url`); the front end no longer builds HTML with `innerHTML` from API data; the author field is saved only with a valid nonce and the `edit_post` capability, and is sanitized; the REST endpoint validates `per_page`.
+- **Structure:** the block is rendered on the server instead of loading the list with a button click; the editor uses `apiFetch`, so it works on sites installed in a sub-folder; the query is shared between the block and the endpoint; plugin, block and text domain have proper names, author and descriptions instead of the scaffold defaults.
+- **Tooling:** Docker demo with one setup command, WordPress Coding Standards, ESLint/Stylelint and CI that also checks that `build/` is up to date.

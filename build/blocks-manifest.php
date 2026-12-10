@@ -1,38 +1,54 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
-	'gutenberg-custom-blocks' => array(
+	'books-list' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'custom-block/books-list',
-		'version' => '0.1.0',
-		'title' => 'Custom Books list',
+		'version' => '1.0.0',
+		'title' => 'Books List',
 		'category' => 'widgets',
-		'icon' => 'smiley',
-		'description' => 'Example block scaffolded with Create Block tool.',
+		'icon' => 'book',
+		'description' => 'Shows the latest books with their authors. Rendered on the server, so the list is always current.',
+		'keywords' => array(
+			'books',
+			'list',
+			'library'
+		),
 		'example' => array(
-			
+			'attributes' => array(
+				'heading' => 'Latest books',
+				'count' => 3
+			)
 		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'align' => array(
+				'wide'
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true
+			)
 		),
 		'attributes' => array(
 			'heading' => array(
 				'type' => 'string',
-				'default' => 'Book List'
+				'default' => 'Latest books'
 			),
-			'books' => array(
-				'type' => 'array',
-				'default' => array(
-					
-				)
+			'count' => array(
+				'type' => 'integer',
+				'default' => 5
+			),
+			'showDate' => array(
+				'type' => 'boolean',
+				'default' => true
 			)
 		),
-		'textdomain' => 'custom-block/books-list',
+		'textdomain' => 'books-list-block',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
-		'viewScript' => 'file:./frontend.js',
 		'render' => 'file:./render.php'
 	)
 );

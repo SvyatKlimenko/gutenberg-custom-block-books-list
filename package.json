@@ -1,10 +1,10 @@
 {
-	"name": "gutenberg-custom-blocks",
-	"version": "0.1.0",
-	"description": "Example block scaffolded with Create Block tool.",
-	"author": "The WordPress Contributors",
+	"name": "wp-books-list-block",
+	"version": "1.0.0",
+	"description": "Dynamic Gutenberg block that lists the latest books",
+	"author": "Sviatoslav Klymenko",
 	"license": "GPL-2.0-or-later",
-	"main": "build/index.js",
+	"main": "build/blocks/books-list/index.js",
 	"scripts": {
 		"build": "wp-scripts build --blocks-manifest",
 		"format": "wp-scripts format",
@@ -12,7 +12,8 @@
 		"lint:js": "wp-scripts lint-js",
 		"packages-update": "wp-scripts packages-update",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"start": "wp-scripts start --blocks-manifest"
+		"start": "wp-scripts start --blocks-manifest",
+		"lint:php": "composer lint"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.14.0"
@@ -22,6 +23,9 @@
 		"@wordpress/blocks": "^14.10.0",
 		"@wordpress/components": "^29.7.0",
 		"@wordpress/element": "^6.21.0",
-		"@wordpress/i18n": "^5.21.0"
-	}
+		"@wordpress/i18n": "^5.21.0",
+		"@wordpress/api-fetch": "^7.21.0",
+		"@wordpress/url": "^4.21.0"
+	},
+	"private": true
 }

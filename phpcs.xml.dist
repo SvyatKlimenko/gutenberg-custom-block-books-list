@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="Books List Block">
+	<description>WordPress Coding Standards for the plugin PHP.</description>
+	<file>books-list-block.php</file>
+	<file>src</file>
+	<exclude-pattern>build/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<config name="minimum_supported_wp_version" value="6.7"/>
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="WordPress">
+		<!-- File names follow the block folder and class-*.php convention. -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array" value="books-list-block"/>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array" value="books_list_block,BooksListBlock,BOOKS_LIST_BLOCK"/>
+		</properties>
+	</rule>
+</ruleset>
