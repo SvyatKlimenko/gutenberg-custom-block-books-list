@@ -1,55 +1,28 @@
-=== Gutenberg Custom Blocks ===
-Contributors:      The WordPress Contributors
-Tags:              block
-Tested up to:      6.7
-Stable tag:        0.1.0
+=== Books List Block ===
+Contributors:      svyatklimenko
+Tags:              block, books, gutenberg
+Requires at least: 6.7
+Tested up to:      6.9
+Requires PHP:      7.4
+Stable tag:        1.0.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Example block scaffolded with Create Block tool.
+A dynamic Gutenberg block that lists the latest books with their authors.
 
 == Description ==
 
-This is the long description. No limit, and you can use Markdown (as well as in the following sections).
+Adds a "Books" post type with an author field and a "Books List" block. The block is rendered on the server, so the list is always current. In the editor it shows a live preview loaded from the plugin's REST endpoint, and the sidebar lets you set the number of books and toggle the date.
 
-For backwards compatibility, if this section is missing, the full length of the short description will be used, and
-Markdown parsed.
+REST endpoint: `GET /wp-json/books-list-block/v1/books?per_page=5` (public, read-only, 1 to 20 items).
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-
-e.g.
-
-1. Upload the plugin files to the `/wp-content/plugins/gutenberg-custom-blocks` directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the 'Plugins' screen in WordPress
-
-
-== Frequently Asked Questions ==
-
-= A question that someone might have =
-
-An answer to that question.
-
-= What about foo bar? =
-
-Answer to foo bar dilemma.
-
-== Screenshots ==
-
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
+1. Upload the plugin folder to `/wp-content/plugins/` or install the zip from `npm run plugin-zip`.
+2. Activate it. Three sample books are added on first activation.
+3. Add the "Books List" block to any page.
 
 == Changelog ==
 
-= 0.1.0 =
-* Release
-
-== Arbitrary section ==
-
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.
+= 1.0.0 =
+* Server-rendered list with escaping, nonce-protected author field, REST endpoint with argument validation, editor preview through apiFetch.
