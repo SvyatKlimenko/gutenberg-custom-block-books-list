@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 set -a; . ./.env; set +a
 
 docker compose up -d
-wp() { docker compose run --rm -T cli wp "$@"; }
+# </dev/null: docker compose run would otherwise read the heredoc below and end the loop early.
+wp() { docker compose run --rm -T cli wp "$@" </dev/null; }
 
 echo "Waiting for WordPress files..."
 for _ in $(seq 1 60); do
@@ -24,6 +25,7 @@ wp option update home "$WP_URL" >/dev/null
 wp option update siteurl "$WP_URL" >/dev/null
 wp rewrite structure '/%postname%/' >/dev/null
 wp plugin activate books-list-block
+wp rewrite flush >/dev/null
 
 if [ -z "$(wp post list --post_type=page --name=books --field=ID)" ]; then
   wp post create --post_type=page --post_status=publish --post_title="Books" --post_name=books \

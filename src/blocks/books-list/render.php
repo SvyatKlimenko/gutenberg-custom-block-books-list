@@ -24,12 +24,24 @@ $books_list_block_classes    = 'books-list' . ( $books_list_block_show_cover ? '
 	<?php if ( empty( $books_list_block_items ) ) : ?>
 		<p class="books-list__empty"><?php esc_html_e( 'No books yet.', 'books-list-block' ); ?></p>
 	<?php else : ?>
-		<ol class="books-list__items">
+		<ol class="books-list__items" role="list">
 			<?php foreach ( $books_list_block_items as $books_list_block_book ) : ?>
 				<li class="books-list__item">
 					<?php if ( $books_list_block_show_cover ) : ?>
-						<?php if ( $books_list_block_book['cover'] ) : ?>
-							<img class="books-list__cover" src="<?php echo esc_url( $books_list_block_book['cover'] ); ?>" alt="" loading="lazy" width="64" height="96">
+						<?php if ( $books_list_block_book['cover_id'] ) : ?>
+							<?php
+							echo wp_get_attachment_image(
+								$books_list_block_book['cover_id'],
+								'medium',
+								false,
+								array(
+									'class'   => 'books-list__cover',
+									'alt'     => '',
+									'loading' => 'lazy',
+									'sizes'   => '64px',
+								)
+							);
+							?>
 						<?php else : ?>
 							<span class="books-list__cover books-list__cover--placeholder" style="--book-hue: <?php echo esc_attr( (string) ( ( $books_list_block_book['id'] * 47 ) % 360 ) ); ?>" aria-hidden="true">
 								<span><?php echo esc_html( mb_substr( $books_list_block_book['title'], 0, 1 ) ); ?></span>

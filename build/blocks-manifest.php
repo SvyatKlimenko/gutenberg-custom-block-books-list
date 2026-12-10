@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'custom-block/books-list',
-		'version' => '1.0.0',
+		'version' => '1.1.0',
 		'title' => 'Books List',
 		'category' => 'widgets',
 		'icon' => 'book',

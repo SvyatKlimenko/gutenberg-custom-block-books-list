@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action(
-	'init',
-	function () {
+/**
+ * Register the "books" post type.
+ */
+function books_list_block_register_post_type() {
 		register_post_type(
 			'books',
 			array(
@@ -32,5 +33,5 @@ add_action(
 				'menu_icon'    => 'dashicons-book',
 			)
 		);
-	}
-);
+}
+add_action( 'init', 'books_list_block_register_post_type' );

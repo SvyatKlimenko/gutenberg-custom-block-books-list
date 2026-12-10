@@ -8,7 +8,7 @@ A WordPress plugin with a dynamic Gutenberg block that lists the latest books an
 - **Books List block**, rendered on the server, so the list is always current and readable without JavaScript
 - **Editor preview** loaded through `apiFetch` from the plugin's endpoint; sidebar settings for the number of books (1–20) and the date
 - **REST endpoint** `GET /wp-json/books-list-block/v1/books?per_page=5` with argument validation
-- Three sample books added on first activation
+- Rewrite rules flushed on activation, so book links work right away
 
 ## Tech stack
 
@@ -44,7 +44,7 @@ composer install && composer lint   # PHPCS with WordPress Coding Standards
 ## Project structure
 
 ```
-books-list-block.php            plugin bootstrap, activation seed
+books-list-block.php            plugin bootstrap, activation hook
 src/inc/custom-post-types.php   "books" post type
 src/inc/custom-fields.php       author meta: registration, meta box, nonce-checked save
 src/inc/class-books-query.php   shared query used by the block and the endpoint
@@ -60,7 +60,14 @@ docker-compose.yml, scripts/    local demo
 - Book covers: the `books` post type now supports featured images. Books without one get a colored placeholder spine with the first letter of the title.
 - New "Show covers" toggle next to "Number of books" and "Show date". The editor preview matches the front end.
 - Rows read "by Author" and "Added <date>" (the date the book was published on the site).
-- `scripts/setup.sh` adds six public-domain classics when the site has no books, so a fresh demo is not empty.
+- `scripts/setup.sh` adds six public-domain classics when the site has no books, so a fresh demo is not empty. The plugin itself no longer adds sample books on activation.
+
+### QA pass (December 2026)
+
+- Covers use `wp_get_attachment_image()` with `srcset` and `sizes="64px"`, and all covers load in one query.
+- Titles are decoded before escaping, so "Pride &amp; Prejudice" no longer shows as `&amp;amp;`; empty titles read "(Untitled)".
+- The list keeps its list role in Safari (`role="list"`), password-protected books are skipped, and rewrite rules are flushed on activation and in `setup.sh`.
+- Version 1.1.0 with a changelog in `readme.txt`.
 
 ## What was improved (December 2026)
 
