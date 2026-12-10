@@ -1,4 +1,11 @@
 // Editor-only tweaks.
-.wp-block-custom-block-books-list .components-spinner {
-	margin: 0.75rem 0;
+.wp-block-custom-block-books-list {
+
+	.components-spinner {
+		margin: 0.75rem 0;
+	}
+
+	.books-list__book {
+		cursor: default;
+	}
 }

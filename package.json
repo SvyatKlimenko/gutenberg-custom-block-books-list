@@ -1,6 +1,6 @@
 {
 	"name": "wp-books-list-block",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "Dynamic Gutenberg block that lists the latest books",
 	"author": "Sviatoslav Klymenko",
 	"license": "GPL-2.0-or-later",

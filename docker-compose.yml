@@ -23,6 +23,7 @@ services:
       db:
         condition: service_healthy
     ports:
+      # On a server use "127.0.0.1:${WP_PORT}:80" so only the local reverse proxy can reach it.
       - "${WP_PORT:-8080}:80"
     environment: &wp_env
       WORDPRESS_DB_HOST: db
@@ -33,6 +34,8 @@ services:
         define('WP_HOME', getenv('WP_URL'));
         define('WP_SITEURL', getenv('WP_URL'));
         if (($$_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') { $$_SERVER['HTTPS'] = 'on'; }
+        // Behind a reverse proxy in a sub-folder (e.g. /books): the proxy strips the folder and sends it here.
+        if (preg_match('#^/[a-z0-9-]+$$#', $$_SERVER['HTTP_X_FORWARDED_PREFIX'] ?? '')) { $$_SERVER['REQUEST_URI'] = $$_SERVER['HTTP_X_FORWARDED_PREFIX'] . $$_SERVER['REQUEST_URI']; }
       WP_URL: ${WP_URL}
     volumes:
       - wp_data:/var/www/html
