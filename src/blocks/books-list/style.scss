@@ -106,6 +106,23 @@
 		color: var(--books-muted);
 	}
 
+	.books-list__year {
+		font-style: normal;
+		white-space: nowrap;
+		font-variant-numeric: oldstyle-nums;
+
+		&::before {
+			content: "· ";
+		}
+	}
+
+	.books-list__excerpt {
+		margin: 0.35rem 0 0.25rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--books-ink);
+	}
+
 	.books-list__date {
 		font-size: 0.75rem;
 		letter-spacing: 0.08em;
@@ -116,6 +133,59 @@
 	.books-list__empty {
 		margin: 1rem 0;
 		color: var(--books-muted);
+	}
+
+	// "Shelf" style: covers in a grid, text below each one.
+	&.is-style-shelf {
+		max-width: none;
+
+		.books-list__items {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+			gap: 1.75rem 1.25rem;
+			padding-top: 1rem;
+		}
+
+		.books-list__item,
+		&.has-covers .books-list__item {
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+			align-items: stretch;
+			padding: 0;
+			border-bottom: 0;
+
+			&::before {
+				display: none;
+			}
+		}
+
+		.books-list__cover {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 2 / 3;
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+			&--placeholder {
+				font-size: 3rem;
+			}
+		}
+
+		.books-list__item:hover .books-list__cover {
+			transform: translateY(-3px);
+			box-shadow: 0 14px 22px -12px rgba(29, 27, 22, 0.6), inset 4px 0 0 rgba(0, 0, 0, 0.12);
+		}
+
+		.books-list__book {
+			font-size: 1.05rem;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+
+			.books-list__cover {
+				transition: none;
+			}
+		}
 	}
 
 	@media (max-width: 480px) {
@@ -129,9 +199,13 @@
 			display: none;
 		}
 
-		.books-list__cover {
+		&:not(.is-style-shelf) .books-list__cover {
 			width: 3.25rem;
 			height: 4.9rem;
+		}
+
+		&.is-style-shelf .books-list__items {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 }

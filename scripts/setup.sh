@@ -27,26 +27,46 @@ wp rewrite structure '/%postname%/' >/dev/null
 wp plugin activate books-list-block
 wp rewrite flush >/dev/null
 
+if ! wp option get books_demo_ready >/dev/null 2>&1; then
+  wp option update blogname "Paper Shelf" >/dev/null
+  wp option update blogdescription "A small library built with the Books List block" >/dev/null
+  # Remove the default "Hello world!" post and "Sample Page".
+  wp post delete 1 2 --force >/dev/null 2>&1 || true
+fi
+
 if [ -z "$(wp post list --post_type=page --name=books --field=ID)" ]; then
-  wp post create --post_type=page --post_status=publish --post_title="Books" --post_name=books \
-    --post_content='<!-- wp:custom-block/books-list {"heading":"Latest books","count":5} /-->' >/dev/null
+  wp post create --post_type=page --post_status=publish --post_title="A small shelf of classics" --post_name=books \
+    --post_content="$(cat demo/home.html)" >/dev/null
   wp option update show_on_front page >/dev/null
   wp option update page_on_front "$(wp post list --post_type=page --name=books --field=ID)" >/dev/null
 fi
 
-# Demo books (public-domain classics), only when there are none yet.
+# Demo books (public-domain classics, covers made for this demo), only when there are none yet.
 if [ -z "$(wp post list --post_type=books --field=ID)" ]; then
-  while IFS='|' read -r title author; do
-    id=$(wp post create --post_type=books --post_status=publish --post_title="$title" --porcelain)
+  plugin=/var/www/html/wp-content/plugins/books-list-block
+  grep -v '^#' demo/books.tsv | while IFS=$'\t' read -r slug title author year days excerpt; do
+    date=$(date -u -d "-${days} days" '+%Y-%m-%d 09:30:00' 2>/dev/null || date -u -v-"${days}"d '+%Y-%m-%d 09:30:00')
+    id=$(wp post create --post_type=books --post_status=publish --post_title="$title" --post_name="$slug" \
+      --post_excerpt="$excerpt" --post_date="$date" --post_content="$(sed -n "/^## $slug\$/,/^## /{/^## /d;p}" demo/content.md)" --porcelain)
     wp post meta update "$id" book_author "$author" >/dev/null
-  done <<'BOOKS'
-Moby-Dick|Herman Melville
-The Picture of Dorian Gray|Oscar Wilde
-Middlemarch|George Eliot
-The Brothers Karamazov|Fyodor Dostoevsky
-Pride and Prejudice|Jane Austen
-Frankenstein|Mary Shelley
-BOOKS
+    wp post meta update "$id" book_year "$year" >/dev/null
+    if [ -f "demo/covers/$slug.jpg" ]; then
+      wp media import "$plugin/demo/covers/$slug.jpg" --post_id="$id" --featured_image \
+        --title="$title cover" --alt="Cover illustration for $title" >/dev/null
+    fi
+  done
+fi
+
+if ! wp option get books_demo_ready >/dev/null 2>&1; then
+  # A short footer instead of the theme's sample links (block themes only; ignored elsewhere).
+  theme=$(wp option get stylesheet)
+  if [ -z "$(wp post list --post_type=wp_template_part --name=footer --field=ID)" ]; then
+    part=$(wp post create --post_type=wp_template_part --post_status=publish --post_name=footer \
+      --post_title="Footer" --post_content="$(cat demo/footer.html)" --porcelain)
+    wp post term set "$part" wp_theme "$theme" >/dev/null
+    wp post term set "$part" wp_template_part_area footer >/dev/null
+  fi
+  wp option add books_demo_ready 1 >/dev/null
 fi
 
 echo "Done: $WP_URL  (admin: $WP_URL/wp-admin, user $WP_ADMIN_USER)"

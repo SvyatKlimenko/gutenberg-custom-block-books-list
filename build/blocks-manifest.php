@@ -5,11 +5,11 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'custom-block/books-list',
-		'version' => '1.1.0',
+		'version' => '1.2.0',
 		'title' => 'Books List',
 		'category' => 'widgets',
 		'icon' => 'book',
-		'description' => 'Shows the latest books with their covers and authors. Rendered on the server, so the list is always current.',
+		'description' => 'Shows the latest books with covers, authors and short descriptions, as a list or a shelf of covers. Rendered on the server, so the list is always current.',
 		'keywords' => array(
 			'books',
 			'list',
@@ -47,6 +47,21 @@ return array(
 			'showCover' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'showExcerpt' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'List',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'shelf',
+				'label' => 'Shelf'
 			)
 		),
 		'textdomain' => 'books-list-block',

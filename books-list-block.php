@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Books List Block
  * Description:       A dynamic Gutenberg block that lists the latest books from a custom post type, with a REST endpoint and an author meta field.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Sviatoslav Klymenko
@@ -22,6 +22,7 @@ require_once BOOKS_LIST_BLOCK_DIR . 'src/inc/custom-post-types.php';
 require_once BOOKS_LIST_BLOCK_DIR . 'src/inc/custom-fields.php';
 require_once BOOKS_LIST_BLOCK_DIR . 'src/inc/class-books-query.php';
 require_once BOOKS_LIST_BLOCK_DIR . 'src/inc/class-api.php';
+require_once BOOKS_LIST_BLOCK_DIR . 'src/inc/single-book.php';
 
 add_action(
 	'plugins_loaded',

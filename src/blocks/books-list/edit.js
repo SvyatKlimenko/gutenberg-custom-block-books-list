@@ -54,7 +54,7 @@ function Cover( { book } ) {
  * @param {Function} props.setAttributes
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { heading, count, showDate, showCover } = attributes;
+	const { heading, count, showDate, showCover, showExcerpt } = attributes;
 	const [ books, setBooks ] = useState( [] );
 	const [ status, setStatus ] = useState( 'loading' );
 
@@ -101,6 +101,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ showCover }
 						onChange={ ( value ) =>
 							setAttributes( { showCover: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show descriptions', 'books-list-block' ) }
+						help={ __(
+							'Uses the excerpt of each book.',
+							'books-list-block'
+						) }
+						checked={ showExcerpt }
+						onChange={ ( value ) =>
+							setAttributes( { showExcerpt: value } )
 						}
 					/>
 					<ToggleControl
@@ -157,7 +169,20 @@ export default function Edit( { attributes, setAttributes } ) {
 											__( 'by %s', 'books-list-block' ),
 											book.author
 										) }
+										{ book.year > 0 && (
+											<>
+												{ ' ' }
+												<span className="books-list__year">
+													{ book.year }
+												</span>
+											</>
+										) }
 									</span>
+									{ showExcerpt && book.excerpt && (
+										<p className="books-list__excerpt">
+											{ book.excerpt }
+										</p>
+									) }
 									{ showDate && (
 										<span className="books-list__date">
 											{ sprintf(

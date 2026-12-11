@@ -13,8 +13,11 @@ $books_list_block_heading    = isset( $attributes['heading'] ) ? $attributes['he
 $books_list_block_count      = isset( $attributes['count'] ) ? (int) $attributes['count'] : 5;
 $books_list_block_show_date  = ! isset( $attributes['showDate'] ) || $attributes['showDate'];
 $books_list_block_show_cover = ! isset( $attributes['showCover'] ) || $attributes['showCover'];
-$books_list_block_items      = BooksListBlock\Books_Query::latest( $books_list_block_count );
-$books_list_block_classes    = 'books-list' . ( $books_list_block_show_cover ? ' has-covers' : '' );
+$books_list_block_show_desc  = ! empty( $attributes['showExcerpt'] );
+// On a book's own page the list works as "more books", so the book itself is left out.
+$books_list_block_exclude = is_singular( 'books' ) ? get_queried_object_id() : 0;
+$books_list_block_items   = BooksListBlock\Books_Query::latest( $books_list_block_count, $books_list_block_exclude );
+$books_list_block_classes = 'books-list' . ( $books_list_block_show_cover ? ' has-covers' : '' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => $books_list_block_classes ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php if ( $books_list_block_heading ) : ?>
@@ -38,7 +41,7 @@ $books_list_block_classes    = 'books-list' . ( $books_list_block_show_cover ? '
 									'class'   => 'books-list__cover',
 									'alt'     => '',
 									'loading' => 'lazy',
-									'sizes'   => '64px',
+									'sizes'   => '(max-width: 480px) 45vw, 160px',
 								)
 							);
 							?>
@@ -54,8 +57,14 @@ $books_list_block_classes    = 'books-list' . ( $books_list_block_show_cover ? '
 							<?php
 							/* translators: %s: book author */
 							echo esc_html( sprintf( __( 'by %s', 'books-list-block' ), $books_list_block_book['author'] ) );
+							if ( $books_list_block_book['year'] ) {
+								echo ' <span class="books-list__year">' . esc_html( (string) $books_list_block_book['year'] ) . '</span>';
+							}
 							?>
 						</span>
+						<?php if ( $books_list_block_show_desc && $books_list_block_book['excerpt'] ) : ?>
+							<p class="books-list__excerpt"><?php echo esc_html( $books_list_block_book['excerpt'] ); ?></p>
+						<?php endif; ?>
 						<?php if ( $books_list_block_show_date ) : ?>
 							<span class="books-list__date">
 								<?php
