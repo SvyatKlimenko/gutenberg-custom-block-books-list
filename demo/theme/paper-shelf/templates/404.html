@@ -1,0 +1,28 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|80"},"margin":{"top":"0"}}},"layout":{"type":"constrained","contentSize":"640px"}} -->
+<main class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--80)">
+	<!-- wp:group {"className":"ps-not-found","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+	<div class="wp-block-group ps-not-found">
+		<!-- wp:paragraph {"className":"ps-eyebrow"} --><p class="ps-eyebrow">404 · Missing page</p><!-- /wp:paragraph -->
+		<!-- wp:heading {"level":1,"textAlign":"center"} -->
+		<h1 class="wp-block-heading has-text-align-center">This page is not on the shelf</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"align":"center","textColor":"accent-4"} -->
+		<p class="has-text-align-center has-accent-4-color has-text-color">It may have been moved, or the address has a typo. Search the library or pick a genre below.</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:search {"label":"Search books","showLabel":false,"placeholder":"Search books…","buttonText":"Search","width":100,"widthUnit":"%","query":{"post_type":"books"}} /-->
+		<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+		<div class="wp-block-buttons">
+			<!-- wp:button {"className":"is-style-outline ps-home-link"} -->
+			<div class="wp-block-button is-style-outline ps-home-link"><a class="wp-block-button__link wp-element-button" href="/">Back to the library</a></div>
+			<!-- /wp:button -->
+		</div>
+		<!-- /wp:buttons -->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:categories {"taxonomy":"book_genre","showPostCounts":true,"className":"ps-genres ps-genres--compact"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
