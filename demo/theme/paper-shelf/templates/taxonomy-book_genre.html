@@ -1,0 +1,20 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|80"},"margin":{"top":"0"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="margin-top:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--80)">
+	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide">
+		<!-- wp:paragraph {"className":"ps-eyebrow"} --><p class="ps-eyebrow">Genre</p><!-- /wp:paragraph -->
+		<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+		<!-- wp:term-description {"textColor":"accent-4","fontSize":"large"} /-->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:custom-block/books-list {"heading":"","count":20,"showExcerpt":true,"showDate":false,"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} /-->
+	<!-- wp:heading {"align":"wide","level":2,"fontSize":"x-large","style":{"spacing":{"margin":{"top":"var:preset|spacing|70"}}}} -->
+	<h2 class="wp-block-heading alignwide has-x-large-font-size" style="margin-top:var(--wp--preset--spacing--70)">Browse other genres</h2>
+	<!-- /wp:heading -->
+	<!-- wp:categories {"taxonomy":"book_genre","showPostCounts":true,"className":"ps-genres ps-genres--compact","align":"wide"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

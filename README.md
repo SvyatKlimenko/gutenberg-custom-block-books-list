@@ -52,6 +52,10 @@ src/inc/custom-fields.php       author meta: registration, meta box, nonce-check
 src/inc/class-books-query.php   shared query used by the block and the endpoint
 src/inc/class-api.php           REST route books-list-block/v1/books
 src/inc/single-book.php         book page: author/year line, single-book block template
+src/inc/admin.php               list columns, dashboard widget, editor panel script
+src/blocks/book-spotlight/      Book Spotlight block
+src/editor/book-details.js      "Book details" sidebar panel
+demo/theme/paper-shelf/         demo theme (not part of the plugin)
 templates/single-books.html     the block template
 demo/                           demo books, covers and pages for scripts/setup.sh
 src/blocks/books-list/          block.json, edit.js, render.php, styles
@@ -73,6 +77,13 @@ docker-compose.yml, scripts/    local demo
 - Titles are decoded before escaping, so "Pride &amp; Prejudice" no longer shows as `&amp;amp;`; empty titles read "(Untitled)".
 - The list keeps its list role in Safari (`role="list"`), password-protected books are skipped, and rewrite rules are flushed on activation and in `setup.sh`.
 - Version 1.1.0 with a changelog in `readme.txt`.
+
+### Design pass (December 2026)
+
+- **Demo theme "Paper Shelf"** (`demo/theme/paper-shelf`, a child of Twenty Twenty-Five used only by the Docker demo): Fraunces and Inter (SIL OFL, bundled), a paper-and-green palette, sticky header, a designed front page (book spotlight, numbers, recent books, genre cards, quote band, the whole shelf, "how it is built") and genre pages.
+- **Book Spotlight block:** one book, large, with a tilted cover, genres, quote and description. The editor shows the real server output.
+- **Genres:** `book_genre` taxonomy with admin column, filter in the Books List block and REST parameter `genre`; on a genre page the block lists that genre automatically.
+- **Admin:** cover, author and sortable year columns; a "Book details" panel in the block editor sidebar; a "Library at a glance" dashboard widget with counts, recent books and books that miss a cover or author.
 
 ### Finishing pass (December 2026)
 

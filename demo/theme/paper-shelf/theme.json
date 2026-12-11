@@ -1,0 +1,82 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Paper", "color": "#f7f2e8" },
+				{ "slug": "contrast", "name": "Ink", "color": "#1d1b16" },
+				{ "slug": "accent-1", "name": "Library green", "color": "#1f4d3a" },
+				{ "slug": "accent-2", "name": "Gilt", "color": "#b8862b" },
+				{ "slug": "accent-3", "name": "Linen", "color": "#ece4d3" },
+				{ "slug": "accent-4", "name": "Muted ink", "color": "#6b6457" },
+				{ "slug": "accent-5", "name": "Card", "color": "#fbf8f1" },
+				{ "slug": "accent-6", "name": "Rule", "color": "#ddd3bf" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"name": "Fraunces",
+					"slug": "fraunces",
+					"fontFamily": "Fraunces, Georgia, serif",
+					"fontFace": [
+						{ "fontFamily": "Fraunces", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/fraunces.woff2" ] },
+						{ "fontFamily": "Fraunces", "fontStyle": "italic", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/fraunces-italic.woff2" ] }
+					]
+				},
+				{
+					"name": "Inter",
+					"slug": "inter",
+					"fontFamily": "Inter, system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Inter", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter.woff2" ] }
+					]
+				}
+			]
+		},
+		"layout": { "contentSize": "720px", "wideSize": "1240px" }
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|base", "text": "var:preset|color|contrast" },
+		"typography": {
+			"fontFamily": "var:preset|font-family|inter",
+			"fontSize": "1.0625rem",
+			"lineHeight": "1.65",
+			"fontWeight": "400"
+		},
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "var:preset|font-family|fraunces", "fontWeight": "500", "lineHeight": "1.08", "letterSpacing": "-0.015em" }
+			},
+			"h1": { "typography": { "fontSize": "clamp(2.6rem, 6vw, 4.75rem)" } },
+			"h2": { "typography": { "fontSize": "clamp(2rem, 4vw, 3rem)" } },
+			"link": {
+				"color": { "text": "var:preset|color|accent-1" },
+				"typography": { "textDecoration": "underline" },
+				":hover": { "color": { "text": "var:preset|color|contrast" } }
+			},
+			"button": {
+				"color": { "background": "var:preset|color|accent-1", "text": "var:preset|color|base" },
+				"border": { "radius": "99px" },
+				"typography": { "fontWeight": "600", "fontSize": "0.95rem" },
+				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.4rem", "right": "1.4rem" } },
+				":hover": { "color": { "background": "var:preset|color|contrast", "text": "var:preset|color|base" } }
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": { "fontFamily": "var:preset|font-family|fraunces", "fontWeight": "600", "fontSize": "1.5rem", "letterSpacing": "-0.01em" },
+				"elements": { "link": { "typography": { "textDecoration": "none" }, "color": { "text": "var:preset|color|contrast" } } }
+			},
+			"core/navigation": {
+				"typography": { "fontSize": "0.95rem", "fontWeight": "500" },
+				"elements": { "link": { "typography": { "textDecoration": "none" } } }
+			},
+			"core/post-title": { "typography": { "fontFamily": "var:preset|font-family|fraunces" } },
+			"core/quote": {
+				"typography": { "fontFamily": "var:preset|font-family|fraunces", "fontStyle": "italic" }
+			}
+		}
+	}
+}

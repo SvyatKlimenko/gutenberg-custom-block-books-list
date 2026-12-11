@@ -16,7 +16,12 @@ $books_list_block_show_cover = ! isset( $attributes['showCover'] ) || $attribute
 $books_list_block_show_desc  = ! empty( $attributes['showExcerpt'] );
 // On a book's own page the list works as "more books", so the book itself is left out.
 $books_list_block_exclude = is_singular( 'books' ) ? get_queried_object_id() : 0;
-$books_list_block_items   = BooksListBlock\Books_Query::latest( $books_list_block_count, $books_list_block_exclude );
+// No genre chosen in the block: on a genre archive, list that genre.
+$books_list_block_genre = isset( $attributes['genre'] ) ? (string) $attributes['genre'] : '';
+if ( '' === $books_list_block_genre && is_tax( 'book_genre' ) ) {
+	$books_list_block_genre = (string) get_queried_object()->slug;
+}
+$books_list_block_items   = BooksListBlock\Books_Query::latest( $books_list_block_count, $books_list_block_exclude, $books_list_block_genre );
 $books_list_block_classes = 'books-list' . ( $books_list_block_show_cover ? ' has-covers' : '' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => $books_list_block_classes ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>

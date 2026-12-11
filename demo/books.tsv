@@ -1,9 +1,9 @@
-# slug	title	author	year	days_ago	excerpt
-moby-dick	Moby-Dick	Herman Melville	1851	2	A sailor called Ishmael signs on to a Nantucket whaler and learns that its captain cares about one thing only: finding the white whale that took his leg.
-dorian-gray	The Picture of Dorian Gray	Oscar Wilde	1890	5	A beautiful young man wishes that his portrait would grow old instead of him. The wish comes true, and the painting starts to keep score.
-middlemarch	Middlemarch	George Eliot	1871	9	Life in an English market town around 1830, told through an idealistic young woman, an ambitious doctor and the marriages that test them both.
-brothers-karamazov	The Brothers Karamazov	Fyodor Dostoevsky	1880	14	Three brothers, a cruel father and a murder in a provincial Russian town. A crime story that is also a long argument about faith and freedom.
-pride-and-prejudice	Pride and Prejudice	Jane Austen	1813	19	Elizabeth Bennet meets the proud Mr Darcy at a country ball and dislikes him at once. Both have a lot to learn about first impressions.
-frankenstein	Frankenstein	Mary Shelley	1818	25	A young scientist builds a living creature from the dead and then abandons it. The creature learns language, loneliness and revenge.
-jane-eyre	Jane Eyre	Charlotte Brontë	1847	31	An orphan becomes a governess at Thornfield Hall, falls for its moody owner and discovers what is locked away on the third floor.
-anna-karenina	Anna Karenina	Leo Tolstoy	1878	38	A married woman in Petersburg society falls in love with a young officer, while on a country estate a landowner searches for a meaningful life.
+# slug	title	author	year	days_ago	genres	excerpt
+moby-dick	Moby-Dick	Herman Melville	1851	2	Adventure & ideas	A sailor called Ishmael signs on to a Nantucket whaler and learns that its captain cares about one thing only: finding the white whale that took his leg.
+dorian-gray	The Picture of Dorian Gray	Oscar Wilde	1890	5	Gothic	A beautiful young man wishes that his portrait would grow old instead of him. The wish comes true, and the painting starts to keep score.
+middlemarch	Middlemarch	George Eliot	1871	9	Love & society	Life in an English market town around 1830, told through an idealistic young woman, an ambitious doctor and the marriages that test them both.
+brothers-karamazov	The Brothers Karamazov	Fyodor Dostoevsky	1880	14	Adventure & ideas,Russian classics	Three brothers, a cruel father and a murder in a provincial Russian town. A crime story that is also a long argument about faith and freedom.
+pride-and-prejudice	Pride and Prejudice	Jane Austen	1813	19	Love & society	Elizabeth Bennet meets the proud Mr Darcy at a country ball and dislikes him at once. Both have a lot to learn about first impressions.
+frankenstein	Frankenstein	Mary Shelley	1818	25	Gothic	A young scientist builds a living creature from the dead and then abandons it. The creature learns language, loneliness and revenge.
+jane-eyre	Jane Eyre	Charlotte Brontë	1847	31	Gothic,Love & society	An orphan becomes a governess at Thornfield Hall, falls for its moody owner and discovers what is locked away on the third floor.
+anna-karenina	Anna Karenina	Leo Tolstoy	1878	38	Love & society,Russian classics	A married woman in Petersburg society falls in love with a young officer, while on a country estate a landowner searches for a meaningful life.

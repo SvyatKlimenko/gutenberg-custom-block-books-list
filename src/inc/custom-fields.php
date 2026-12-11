@@ -53,7 +53,9 @@ function books_list_block_add_meta_box() {
 		'books_list_block_render_meta_box',
 		'books',
 		'normal',
-		'default'
+		'default',
+		// The block editor uses the "Book details" sidebar panel instead; this box stays for the classic editor.
+		array( '__back_compat_meta_box' => true )
 	);
 }
 

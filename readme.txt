@@ -4,7 +4,7 @@ Tags:              block, books, gutenberg
 Requires at least: 6.7
 Tested up to:      6.9
 Requires PHP:      7.4
-Stable tag:        1.2.0
+Stable tag:        1.3.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,13 @@ REST endpoint: `GET /wp-json/books-list-block/v1/books?per_page=5` (public, read
 3. Add the "Books List" block to any page.
 
 == Changelog ==
+
+= 1.3.0 =
+* New Book Spotlight block: one book, large, with cover, genres, description and an optional quote; live preview in the editor.
+* Genres: a "book_genre" taxonomy, a genre filter in the Books List block, and genre pages that list their own books.
+* Editor: "Book details" sidebar panel for author and year (the meta box stays for the classic editor).
+* Admin: cover, author and year columns (sortable) in the Books list and a "Library at a glance" dashboard widget.
+* REST: optional "genre" parameter.
 
 = 1.2.0 =
 * New "Shelf" block style: covers in a grid with the title and author below.
