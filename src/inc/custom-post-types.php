@@ -62,3 +62,23 @@ function books_list_block_register_genre() {
 	);
 }
 add_action( 'init', 'books_list_block_register_genre' );
+
+/**
+ * "/genre/" on its own has no page of its own: send it to the genre list on the
+ * home page instead of a 404 (someone trimming the address of a genre page lands here).
+ */
+function books_list_block_genre_base_redirect() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$path = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( '' !== $home && str_starts_with( $path, $home ) ) {
+		$path = trim( substr( $path, strlen( $home ) ), '/' );
+	}
+	if ( 'genre' === $path ) {
+		wp_safe_redirect( home_url( '/#genres' ), 302 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'books_list_block_genre_base_redirect' );

@@ -1,13 +1,21 @@
 /* Paper Shelf extras. */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-:where(a, button):focus-visible { outline: 2px solid var(--wp--preset--color--accent-1); outline-offset: 3px; border-radius: 2px; }
+/* Focus: nothing extra after a mouse click; keyboard focus on a text link is a
+   soft highlight behind the text, buttons and form fields keep a ring. */
+:focus:not(:focus-visible) { outline: none; }
+:where(a):focus-visible { outline: none; border-radius: 3px; background: color-mix(in srgb, var(--wp--preset--color--accent-1) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wp--preset--color--accent-1) 14%, transparent); }
+:where(button, input, select, textarea, .wp-element-button):focus-visible { outline: 2px solid var(--wp--preset--color--accent-1); outline-offset: 3px; }
 
 /* Header */
 .ps-header { border-bottom: 1px solid var(--wp--preset--color--accent-6); background: color-mix(in srgb, var(--wp--preset--color--base) 88%, transparent); backdrop-filter: blur(8px); }
 .ps-header .wp-block-navigation a { position: relative; }
 .ps-header .wp-block-navigation a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-.ps-header .wp-block-navigation a:hover::after { transform: scaleX(1); }
+.ps-header .wp-block-navigation a:hover::after,
+.ps-header .wp-block-navigation a:focus-visible::after { transform: scaleX(1); }
+/* One underline only: the animated line, not the browser's text underline as well. */
+.ps-header .wp-block-navigation a:hover,
+.ps-header .wp-block-navigation a:focus { text-decoration: none; }
 .ps-mark { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 6px; background: var(--wp--preset--color--accent-1); color: var(--wp--preset--color--base); font-family: var(--wp--preset--font-family--fraunces); font-weight: 700; }
 
 /* Eyebrow labels */
