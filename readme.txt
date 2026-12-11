@@ -4,7 +4,7 @@ Tags:              block, books, gutenberg
 Requires at least: 6.7
 Tested up to:      6.9
 Requires PHP:      7.4
-Stable tag:        1.1.0
+Stable tag:        1.2.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,13 @@ REST endpoint: `GET /wp-json/books-list-block/v1/books?per_page=5` (public, read
 3. Add the "Books List" block to any page.
 
 == Changelog ==
+
+= 1.2.0 =
+* New "Shelf" block style: covers in a grid with the title and author below.
+* "Show descriptions" setting: shows the book's excerpt under the author.
+* "First published" year field for books, shown next to the author.
+* Book pages: "by Author · first published Year" above the text in any theme, and a single-book template with the cover beside the text and more books below in block themes.
+* On a book's own page the block leaves that book out of the list.
 
 = 1.1.0 =
 * Covers from the featured image (responsive image with srcset), or a placeholder spine.

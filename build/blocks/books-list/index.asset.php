@@ -9,5 +9,5 @@
 		'wp-i18n',
 		'wp-url'
 	),
-	'version' => '5eedfa47f760b8934dfa'
+	'version' => 'e08cd2d5266b5c169963'
 );
