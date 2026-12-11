@@ -40,6 +40,11 @@ class API {
 						'minimum' => 1,
 						'maximum' => Books_Query::MAX_ITEMS,
 					),
+					'genre'    => array(
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_title',
+					),
 				),
 			)
 		);
@@ -52,6 +57,6 @@ class API {
 	 * @return \WP_REST_Response
 	 */
 	public function get_books( \WP_REST_Request $request ) {
-		return rest_ensure_response( Books_Query::latest( $request->get_param( 'per_page' ) ) );
+		return rest_ensure_response( Books_Query::latest( $request->get_param( 'per_page' ), 0, (string) $request->get_param( 'genre' ) ) );
 	}
 }

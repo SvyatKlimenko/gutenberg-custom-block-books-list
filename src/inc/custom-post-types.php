@@ -35,3 +35,30 @@ function books_list_block_register_post_type() {
 		);
 }
 add_action( 'init', 'books_list_block_register_post_type' );
+
+/**
+ * Register the "Genre" taxonomy for books.
+ */
+function books_list_block_register_genre() {
+	register_taxonomy(
+		'book_genre',
+		'books',
+		array(
+			'labels'            => array(
+				'name'          => _x( 'Genres', 'taxonomy general name', 'books-list-block' ),
+				'singular_name' => _x( 'Genre', 'taxonomy singular name', 'books-list-block' ),
+				'search_items'  => __( 'Search Genres', 'books-list-block' ),
+				'all_items'     => __( 'All Genres', 'books-list-block' ),
+				'edit_item'     => __( 'Edit Genre', 'books-list-block' ),
+				'add_new_item'  => __( 'Add New Genre', 'books-list-block' ),
+				'menu_name'     => __( 'Genres', 'books-list-block' ),
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_in_rest'      => true,
+			'show_admin_column' => true,
+			'rewrite'           => array( 'slug' => 'genre' ),
+		)
+	);
+}
+add_action( 'init', 'books_list_block_register_genre' );

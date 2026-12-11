@@ -1,0 +1,79 @@
+/* Paper Shelf extras. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:where(a, button):focus-visible { outline: 2px solid var(--wp--preset--color--accent-1); outline-offset: 3px; border-radius: 2px; }
+
+/* Header */
+.ps-header { border-bottom: 1px solid var(--wp--preset--color--accent-6); background: color-mix(in srgb, var(--wp--preset--color--base) 88%, transparent); backdrop-filter: blur(8px); }
+.ps-header .wp-block-navigation a { position: relative; }
+.ps-header .wp-block-navigation a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.ps-header .wp-block-navigation a:hover::after { transform: scaleX(1); }
+.ps-mark { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 6px; background: var(--wp--preset--color--accent-1); color: var(--wp--preset--color--base); font-family: var(--wp--preset--font-family--fraunces); font-weight: 700; }
+
+/* Eyebrow labels */
+.ps-eyebrow { font-size: .78rem !important; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--wp--preset--color--accent-1); }
+
+/* Hero */
+.ps-hero { position: relative; overflow: hidden; }
+.ps-hero::before { content: ""; position: absolute; inset: auto -10% -40% 40%; height: 120%; background: radial-gradient(closest-side, color-mix(in srgb, var(--wp--preset--color--accent-2) 22%, transparent), transparent); pointer-events: none; }
+
+/* Stats strip */
+.ps-stats { border-block: 1px solid var(--wp--preset--color--accent-6); }
+.ps-stats p { margin: 0; }
+.ps-stat-number { font-family: var(--wp--preset--font-family--fraunces); font-size: clamp(2rem, 4vw, 2.75rem) !important; line-height: 1 !important; }
+
+/* Genre cards */
+.ps-genre { position: relative; padding: 1.5rem; border: 1px solid var(--wp--preset--color--accent-6); border-radius: 14px; background: var(--wp--preset--color--accent-5); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.ps-genre:hover { transform: translateY(-3px); border-color: var(--wp--preset--color--accent-1); box-shadow: 0 18px 30px -22px rgba(29, 27, 22, .5); }
+.ps-genre h3 a { color: inherit; text-decoration: none; }
+.ps-genre h3 a::after { content: ""; position: absolute; inset: 0; }
+.ps-genre p { margin: .35rem 0 0; color: var(--wp--preset--color--accent-4); font-size: .95rem; }
+
+/* Quote band */
+.ps-quote blockquote { border: 0 !important; padding: 0 !important; }
+.ps-quote blockquote p { font-size: clamp(1.8rem, 4vw, 3rem) !important; line-height: 1.2 !important; }
+.ps-quote cite { font-family: var(--wp--preset--font-family--inter); font-style: normal; opacity: .75; }
+
+/* How it is built */
+.ps-feature { padding-top: 1.25rem; border-top: 2px solid var(--wp--preset--color--contrast); }
+.ps-feature code { padding: .1em .35em; border-radius: 4px; background: var(--wp--preset--color--accent-3); font-size: .85em; }
+
+/* Books List block on this theme */
+.wp-block-custom-block-books-list { --books-paper: var(--wp--preset--color--accent-5); --books-line: var(--wp--preset--color--accent-6); --books-accent: var(--wp--preset--color--accent-1); }
+.wp-block-custom-block-books-list .books-list__title, .wp-block-custom-block-books-list .books-list__book { font-family: var(--wp--preset--font-family--fraunces); }
+
+/* Single book */
+.single-books .wp-block-post-title { font-size: clamp(2.4rem, 5vw, 4rem); }
+.single-books .book-meta { font-family: var(--wp--preset--font-family--fraunces); font-size: 1.2rem; }
+
+/* Footer */
+.ps-footer a { color: inherit; }
+.ps-footer .wp-block-navigation a { text-decoration: none; opacity: .85; }
+.ps-footer .wp-block-navigation a:hover { opacity: 1; text-decoration: underline; }
+
+/* Genre list (core Categories block with the book_genre taxonomy) as cards */
+ul.ps-genres { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: var(--wp--preset--spacing--50) 0 0; padding: 0; list-style: none; counter-reset: genre; }
+ul.ps-genres li { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 9rem; padding: 1.25rem 1.4rem; border: 1px solid var(--wp--preset--color--accent-6); border-radius: 14px; background: var(--wp--preset--color--accent-5); color: var(--wp--preset--color--accent-4); font-size: .9rem; counter-increment: genre; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+ul.ps-genres li::before { content: "0" counter(genre); font-family: var(--wp--preset--font-family--fraunces); color: var(--wp--preset--color--accent-2); }
+ul.ps-genres li a { color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--fraunces); font-size: 1.6rem; line-height: 1.15; text-decoration: none; }
+ul.ps-genres li a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+ul.ps-genres li:hover { transform: translateY(-3px); border-color: var(--wp--preset--color--accent-1); box-shadow: 0 18px 30px -22px rgba(29, 27, 22, .5); }
+ul.ps-genres--compact li { min-height: 0; flex-direction: row; align-items: baseline; gap: .5rem; }
+ul.ps-genres--compact li::before { display: none; }
+ul.ps-genres--compact li a { font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { ul.ps-genres li, .ps-genre { transition: none; } }
+
+/* Books List without its own card (used inside designed sections) */
+.wp-block-custom-block-books-list.ps-bare { padding: 0; border: 0; background: none; }
+.wp-block-custom-block-books-list.ps-bare .books-list__title { display: none; }
+
+/* Footer lists */
+.ps-footer ul { list-style: none; padding-left: 0; }
+.ps-footer li { margin: .35rem 0; }
+.ps-footer .wp-block-categories a { text-decoration: none; }
+.ps-footer .wp-block-categories a:hover { text-decoration: underline; }
+
+/* Stats on small screens: two per row */
+@media (max-width: 781px) {
+	.ps-stats__grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem !important; }
+}

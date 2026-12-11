@@ -40,6 +40,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./:/var/www/html/wp-content/plugins/books-list-block:ro
+      - ./demo/theme/paper-shelf:/var/www/html/wp-content/themes/paper-shelf:ro
 
   cli:
     image: wordpress:cli-php8.3
@@ -51,6 +52,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./:/var/www/html/wp-content/plugins/books-list-block:ro
+      - ./demo/theme/paper-shelf:/var/www/html/wp-content/themes/paper-shelf:ro
 
 volumes:
   db_data:

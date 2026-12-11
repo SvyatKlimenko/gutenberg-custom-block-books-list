@@ -10,9 +10,14 @@ import {
 import {
 	PanelBody,
 	RangeControl,
+	SelectControl,
 	Spinner,
 	ToggleControl,
 } from '@wordpress/components';
+
+import { useSelect } from '@wordpress/data';
+import { store as coreStore } from '@wordpress/core-data';
+import { decodeEntities } from '@wordpress/html-entities';
 
 import './editor.scss';
 
@@ -54,7 +59,16 @@ function Cover( { book } ) {
  * @param {Function} props.setAttributes
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { heading, count, showDate, showCover, showExcerpt } = attributes;
+	const { heading, count, showDate, showCover, showExcerpt, genre } =
+		attributes;
+	const genres = useSelect(
+		( select ) =>
+			select( coreStore ).getEntityRecords( 'taxonomy', 'book_genre', {
+				per_page: 100,
+				hide_empty: true,
+			} ),
+		[]
+	);
 	const [ books, setBooks ] = useState( [] );
 	const [ status, setStatus ] = useState( 'loading' );
 
@@ -65,6 +79,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		apiFetch( {
 			path: addQueryArgs( '/books-list-block/v1/books', {
 				per_page: count,
+				genre,
 			} ),
 		} )
 			.then( ( data ) => {
@@ -78,7 +93,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		return () => {
 			isCurrent = false;
 		};
-	}, [ count ] );
+	}, [ count, genre ] );
 
 	return (
 		<>
@@ -94,6 +109,29 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						min={ 1 }
 						max={ 20 }
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Genre', 'books-list-block' ) }
+						help={ __(
+							'On a genre page, "All genres" lists that genre.',
+							'books-list-block'
+						) }
+						value={ genre }
+						options={ [
+							{
+								label: __( 'All genres', 'books-list-block' ),
+								value: '',
+							},
+							...( genres || [] ).map( ( term ) => ( {
+								label: decodeEntities( term.name ),
+								value: term.slug,
+							} ) ),
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { genre: value } )
+						}
 					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
