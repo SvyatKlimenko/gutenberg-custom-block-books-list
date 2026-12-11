@@ -71,12 +71,14 @@ function books_list_block_single_styles() {
 	if ( ! is_singular( 'books' ) ) {
 		return;
 	}
-	wp_register_style( 'books-list-block-single', false, array(), '1.2.0' );
+	wp_register_style( 'books-list-block-single', false, array(), '1.2.1' );
 	wp_enqueue_style( 'books-list-block-single' );
 	wp_add_inline_style(
 		'books-list-block-single',
 		'.book-meta{margin:0 0 1.5rem;font-style:italic;color:#6b6457}' .
-		'.book-page__cover img{border-radius:4px 8px 8px 4px;box-shadow:0 18px 30px -18px rgba(29,27,22,.7)}'
+		'.book-page__cover img{border-radius:4px 8px 8px 4px;box-shadow:0 18px 30px -18px rgba(29,27,22,.7)}' .
+		// Stacked columns (tablets and phones): keep the cover book-sized instead of full width.
+		'@media (max-width:781px){.book-page__cover{max-width:300px}}'
 	);
 }
 add_action( 'wp_enqueue_scripts', 'books_list_block_single_styles' );

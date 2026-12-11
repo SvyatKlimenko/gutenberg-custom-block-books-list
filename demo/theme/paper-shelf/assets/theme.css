@@ -52,7 +52,7 @@ html { scroll-behavior: smooth; }
 .ps-footer .wp-block-navigation a:hover { opacity: 1; text-decoration: underline; }
 
 /* Genre list (core Categories block with the book_genre taxonomy) as cards */
-ul.ps-genres { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: var(--wp--preset--spacing--50) 0 0; padding: 0; list-style: none; counter-reset: genre; }
+ul.ps-genres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; margin: var(--wp--preset--spacing--50) 0 0; padding: 0; list-style: none; counter-reset: genre; }
 ul.ps-genres li { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 9rem; padding: 1.25rem 1.4rem; border: 1px solid var(--wp--preset--color--accent-6); border-radius: 14px; background: var(--wp--preset--color--accent-5); color: var(--wp--preset--color--accent-4); font-size: .9rem; counter-increment: genre; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 ul.ps-genres li::before { content: "0" counter(genre); font-family: var(--wp--preset--font-family--fraunces); color: var(--wp--preset--color--accent-2); }
 ul.ps-genres li a { color: var(--wp--preset--color--contrast); font-family: var(--wp--preset--font-family--fraunces); font-size: 1.6rem; line-height: 1.15; text-decoration: none; }
@@ -77,3 +77,21 @@ ul.ps-genres--compact li a { font-size: 1.15rem; }
 @media (max-width: 781px) {
 	.ps-stats__grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem !important; }
 }
+
+/* Phones: genre cards two per row, and the menu button sits at the right edge after GitHub. */
+@media (max-width: 599px) {
+	ul.ps-genres:not(.ps-genres--compact) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+	ul.ps-genres:not(.ps-genres--compact) li { min-height: 7.5rem; padding: 1rem 1.1rem; }
+	ul.ps-genres:not(.ps-genres--compact) li a { font-size: 1.25rem; }
+	.ps-header .wp-block-navigation { order: 2; }
+}
+
+/* 404: one centred column, search full width. */
+.ps-not-found { text-align: center; }
+.ps-not-found > * { width: 100%; }
+.ps-not-found .wp-block-buttons { width: auto; }
+.ps-not-found + ul.ps-genres { display: flex; flex-wrap: wrap; justify-content: center; }
+.ps-not-found + ul.ps-genres li { flex: 0 1 auto; }
+
+/* Inside a column the list fills it, so its edges line up with the sections around it. */
+.wp-block-column > .wp-block-custom-block-books-list { max-width: none; }
