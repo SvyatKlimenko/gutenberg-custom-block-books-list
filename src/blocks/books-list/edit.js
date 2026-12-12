@@ -54,9 +54,9 @@ function Cover( { book } ) {
  * Editor view: the heading is edited inline, the list is a live preview
  * loaded from the plugin's REST endpoint (apiFetch adds the REST root and nonce).
  *
- * @param {Object}   props
- * @param {Object}   props.attributes
- * @param {Function} props.setAttributes
+ * @param {Object}                  props
+ * @param {Object}                  props.attributes
+ * @param {(attrs: Object) => void} props.setAttributes
  */
 export default function Edit( { attributes, setAttributes } ) {
 	const { heading, count, showDate, showCover, showExcerpt, genre } =
